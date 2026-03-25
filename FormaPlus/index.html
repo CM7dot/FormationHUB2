@@ -1,0 +1,529 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>FormaPlus – Plateforme de Formations en Ligne</title>
+  <link rel="stylesheet" href="css/main.css" />
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fortawesome/fontawesome-free@6.4.0/css/all.min.css"/>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet"/>
+</head>
+<body>
+
+<!-- ===== NAVBAR ===== -->
+<nav class="navbar" id="navbar">
+  <div class="nav-container">
+    <a href="index.html" class="nav-logo">
+      <i class="fas fa-graduation-cap"></i> FormaPlus
+    </a>
+    <ul class="nav-links" id="navLinks">
+      <li><a href="#formations">Formations</a></li>
+      <li><a href="#avantages">Avantages</a></li>
+      <li><a href="#temoignages">Témoignages</a></li>
+      <li><a href="#cpf">CPF</a></li>
+    </ul>
+    <div class="nav-actions">
+      <a href="auth.html" class="btn-outline" id="loginBtn">Se connecter</a>
+      <a href="auth.html#register" class="btn-primary">Commencer</a>
+      <button class="hamburger" id="hamburger"><i class="fas fa-bars"></i></button>
+    </div>
+  </div>
+</nav>
+
+<!-- ===== HERO ===== -->
+<section class="hero">
+  <div class="hero-bg"></div>
+  <div class="hero-content">
+    <div class="hero-badge"><i class="fas fa-star"></i> #1 Plateforme CPF en France</div>
+    <h1>Formez-vous <span class="gradient-text">100% en ligne</span><br/>Financé par le CPF</h1>
+    <p class="hero-subtitle">Plus de 50 formations certifiantes, des formateurs experts, un accompagnement personnalisé. Commencez dès aujourd'hui et transformez votre carrière.</p>
+    <div class="hero-cta">
+      <a href="auth.html#register" class="btn-hero-primary">
+        <i class="fas fa-rocket"></i> Démarrer gratuitement
+      </a>
+      <a href="#formations" class="btn-hero-secondary">
+        <i class="fas fa-play-circle"></i> Voir les formations
+      </a>
+    </div>
+    <div class="hero-stats">
+      <div class="stat"><span class="stat-num" data-target="1200">0</span><span class="stat-label">Étudiants formés</span></div>
+      <div class="stat-sep"></div>
+      <div class="stat"><span class="stat-num" data-target="50">0</span><span class="stat-label">Formations</span></div>
+      <div class="stat-sep"></div>
+      <div class="stat"><span class="stat-num" data-target="98">0</span>%<span class="stat-label">Satisfaction</span></div>
+      <div class="stat-sep"></div>
+      <div class="stat"><span class="stat-num" data-target="15">0</span><span class="stat-label">Formateurs experts</span></div>
+    </div>
+  </div>
+  <div class="hero-image">
+    <div class="hero-card floating">
+      <div class="hero-card-inner">
+        <img src="https://images.unsplash.com/photo-1522202176988-66273c2fd55f?w=500" alt="Étudiants en formation"/>
+        <div class="hero-card-badge"><i class="fas fa-check-circle"></i> Certifié CPF</div>
+        <div class="hero-card-info">
+          <span><i class="fas fa-users"></i> 1 200+ apprenants</span>
+          <span><i class="fas fa-star"></i> 4.8/5</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== LOGOS PARTENAIRES ===== -->
+<section class="partners">
+  <div class="container">
+    <p class="partners-label">Ils nous font confiance</p>
+    <div class="partners-logos">
+      <div class="partner-logo"><i class="fas fa-building"></i> CPF Connect</div>
+      <div class="partner-logo"><i class="fas fa-certificate"></i> Qualiopi</div>
+      <div class="partner-logo"><i class="fas fa-shield-alt"></i> DataDock</div>
+      <div class="partner-logo"><i class="fas fa-university"></i> France Compétences</div>
+      <div class="partner-logo"><i class="fas fa-handshake"></i> OPCO Atlas</div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== AVANTAGES ===== -->
+<section class="avantages section" id="avantages">
+  <div class="container">
+    <div class="section-header">
+      <span class="section-tag">Pourquoi FormaPlus ?</span>
+      <h2>Une expérience d'apprentissage <span class="gradient-text">unique</span></h2>
+      <p>Tout ce dont vous avez besoin pour réussir votre montée en compétences</p>
+    </div>
+    <div class="avantages-grid">
+      <div class="avantage-card">
+        <div class="avantage-icon" style="background:linear-gradient(135deg,#6366f1,#8b5cf6)"><i class="fas fa-laptop-code"></i></div>
+        <h3>100% en ligne & flexible</h3>
+        <p>Apprenez à votre rythme, depuis n'importe où, sur tous vos appareils. Accès à vie à vos formations.</p>
+      </div>
+      <div class="avantage-card">
+        <div class="avantage-icon" style="background:linear-gradient(135deg,#06b6d4,#3b82f6)"><i class="fas fa-euro-sign"></i></div>
+        <h3>Financement CPF & Plusieurs fois</h3>
+        <p>Utilisez votre Compte Personnel de Formation ou payez en 3 ou 4 fois sans frais via Stripe ou Alma.</p>
+      </div>
+      <div class="avantage-card">
+        <div class="avantage-icon" style="background:linear-gradient(135deg,#10b981,#06b6d4)"><i class="fas fa-user-tie"></i></div>
+        <h3>Formateurs experts certifiés</h3>
+        <p>Des professionnels en activité, sélectionnés pour leur expertise et leur pédagogie. Coaching personnalisé inclus.</p>
+      </div>
+      <div class="avantage-card">
+        <div class="avantage-icon" style="background:linear-gradient(135deg,#f59e0b,#ef4444)"><i class="fas fa-certificate"></i></div>
+        <h3>Certifications reconnues</h3>
+        <p>Diplômes et certifications reconnus par l'État (RS/RNCP). Valorisez vos compétences sur le marché.</p>
+      </div>
+      <div class="avantage-card">
+        <div class="avantage-icon" style="background:linear-gradient(135deg,#ec4899,#8b5cf6)"><i class="fas fa-calendar-check"></i></div>
+        <h3>Rendez-vous avec formateurs</h3>
+        <p>Planifiez des sessions individuelles avec votre formateur pour un suivi personnalisé et des réponses à vos questions.</p>
+      </div>
+      <div class="avantage-card">
+        <div class="avantage-icon" style="background:linear-gradient(135deg,#84cc16,#10b981)"><i class="fas fa-undo"></i></div>
+        <h3>14 jours pour changer d'avis</h3>
+        <p>Rétractation gratuite garantie pendant 14 jours. Aucun risque, aucun engagement. Remboursement immédiat.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== FORMATIONS ===== -->
+<section class="formations section" id="formations">
+  <div class="container">
+    <div class="section-header">
+      <span class="section-tag">Catalogue</span>
+      <h2>Nos formations <span class="gradient-text">certifiantes</span></h2>
+      <p>Des formations professionnelles pour booster votre carrière</p>
+    </div>
+    <div class="formations-filters">
+      <button class="filter-btn active" data-cat="all">Toutes</button>
+      <button class="filter-btn" data-cat="Marketing">Marketing</button>
+      <button class="filter-btn" data-cat="Management">Management</button>
+      <button class="filter-btn" data-cat="Informatique">Informatique</button>
+      <button class="filter-btn" data-cat="Finance">Finance</button>
+    </div>
+    <div class="formations-grid" id="coursesGrid">
+      <div class="loading-courses"><i class="fas fa-spinner fa-spin"></i> Chargement des formations...</div>
+    </div>
+    <div class="formations-cta">
+      <a href="auth.html#register" class="btn-primary btn-lg">
+        <i class="fas fa-th-large"></i> Voir toutes les formations
+      </a>
+    </div>
+  </div>
+</section>
+
+<!-- ===== CPF SECTION ===== -->
+<section class="cpf-section section" id="cpf">
+  <div class="container">
+    <div class="cpf-inner">
+      <div class="cpf-content">
+        <span class="section-tag">Financement CPF</span>
+        <h2>Financez votre formation avec votre <span class="gradient-text">CPF</span></h2>
+        <p>Le Compte Personnel de Formation vous permet de financer tout ou partie de votre formation. Nos formations sont éligibles au CPF et référencées sur MonCompteFormation.</p>
+        <div class="cpf-steps">
+          <div class="cpf-step">
+            <div class="step-num">1</div>
+            <div>
+              <strong>Vérifiez votre solde</strong>
+              <p>Connectez-vous sur moncompteformation.gouv.fr pour connaître votre solde CPF</p>
+            </div>
+          </div>
+          <div class="cpf-step">
+            <div class="step-num">2</div>
+            <div>
+              <strong>Choisissez votre formation</strong>
+              <p>Sélectionnez une formation éligible CPF parmi notre catalogue</p>
+            </div>
+          </div>
+          <div class="cpf-step">
+            <div class="step-num">3</div>
+            <div>
+              <strong>Validez votre dossier</strong>
+              <p>Notre équipe vous accompagne dans la constitution et la validation de votre dossier</p>
+            </div>
+          </div>
+          <div class="cpf-step">
+            <div class="step-num">4</div>
+            <div>
+              <strong>Commencez à apprendre</strong>
+              <p>Accédez à votre formation sans rien débourser de votre poche</p>
+            </div>
+          </div>
+        </div>
+        <a href="auth.html#register" class="btn-primary">
+          <i class="fas fa-wallet"></i> Utiliser mon CPF
+        </a>
+      </div>
+      <div class="cpf-visual">
+        <div class="cpf-card">
+          <div class="cpf-card-header">
+            <i class="fas fa-id-card"></i>
+            <span>Compte Personnel de Formation</span>
+          </div>
+          <div class="cpf-balance">
+            <span class="balance-label">Solde disponible</span>
+            <span class="balance-amount">1 200 €</span>
+          </div>
+          <div class="cpf-card-footer">
+            <div class="cpf-info"><i class="fas fa-check"></i> Éligible à nos formations</div>
+            <div class="cpf-info"><i class="fas fa-shield-alt"></i> 100% Sécurisé</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== COMMENT ÇA MARCHE ===== -->
+<section class="how-section section">
+  <div class="container">
+    <div class="section-header">
+      <span class="section-tag">Processus</span>
+      <h2>Comment ça <span class="gradient-text">marche ?</span></h2>
+    </div>
+    <div class="how-grid">
+      <div class="how-step">
+        <div class="how-icon"><i class="fas fa-user-plus"></i></div>
+        <div class="how-line"></div>
+        <h3>Créez votre compte</h3>
+        <p>Inscription gratuite en 2 minutes. Accès immédiat au catalogue de formations.</p>
+      </div>
+      <div class="how-step">
+        <div class="how-icon"><i class="fas fa-search"></i></div>
+        <div class="how-line"></div>
+        <h3>Choisissez votre formation</h3>
+        <p>Parcourez notre catalogue et trouvez la formation qui correspond à vos besoins.</p>
+      </div>
+      <div class="how-step">
+        <div class="how-icon"><i class="fas fa-credit-card"></i></div>
+        <div class="how-line"></div>
+        <h3>Choisissez votre financement</h3>
+        <p>CPF, paiement en 3 ou 4 fois avec Stripe ou Alma, ou paiement comptant.</p>
+      </div>
+      <div class="how-step">
+        <div class="how-icon"><i class="fas fa-play-circle"></i></div>
+        <div class="how-line last"></div>
+        <h3>Apprenez & Certifiez-vous</h3>
+        <p>Accédez à votre formation, passez les quiz, obtenez votre certification.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== TÉMOIGNAGES ===== -->
+<section class="temoignages section" id="temoignages">
+  <div class="container">
+    <div class="section-header">
+      <span class="section-tag">Témoignages</span>
+      <h2>Ils ont <span class="gradient-text">réussi</span> avec FormaPlus</h2>
+    </div>
+    <div class="temoignages-grid">
+      <div class="temoignage-card">
+        <div class="temoignage-stars"><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i></div>
+        <p>"Grâce à la formation Marketing Digital, j'ai pu créer mon agence en ligne. Le suivi personnalisé avec le formateur a été déterminant dans ma réussite."</p>
+        <div class="temoignage-author">
+          <div class="author-avatar">AL</div>
+          <div><strong>Amélie Laurent</strong><span>Directrice d'agence digitale</span></div>
+        </div>
+      </div>
+      <div class="temoignage-card featured">
+        <div class="temoignage-stars"><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i></div>
+        <p>"J'ai financé ma formation Scrum Master à 100% avec mon CPF. Aujourd'hui chef de projet chez une scale-up parisienne. FormaPlus m'a changé la vie !"</p>
+        <div class="temoignage-author">
+          <div class="author-avatar">TM</div>
+          <div><strong>Thomas Moreau</strong><span>Chef de Projet Agile</span></div>
+        </div>
+      </div>
+      <div class="temoignage-card">
+        <div class="temoignage-stars"><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star-half-alt"></i></div>
+        <p>"Le paiement en 3 fois m'a permis d'accéder à la formation Full Stack sans stress financier. Les modules sont clairs, progressifs et très pratiques."</p>
+        <div class="temoignage-author">
+          <div class="author-avatar">SB</div>
+          <div><strong>Sarah Benali</strong><span>Développeuse Web</span></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== PAIEMENT ===== -->
+<section class="payment-section section">
+  <div class="container">
+    <div class="section-header">
+      <span class="section-tag">Paiement sécurisé</span>
+      <h2>Payez comme vous <span class="gradient-text">voulez</span></h2>
+    </div>
+    <div class="payment-grid">
+      <div class="payment-card">
+        <div class="payment-icon"><i class="fab fa-stripe"></i></div>
+        <h3>Stripe</h3>
+        <p>Paiement sécurisé par carte bancaire. Paiement en 3 ou 4 fois disponible.</p>
+        <ul>
+          <li><i class="fas fa-check"></i> CB Visa / Mastercard</li>
+          <li><i class="fas fa-check"></i> 3D Secure</li>
+          <li><i class="fas fa-check"></i> Paiement en 3x ou 4x</li>
+        </ul>
+      </div>
+      <div class="payment-card featured">
+        <div class="payment-badge">Recommandé</div>
+        <div class="payment-icon alma-icon">Alma</div>
+        <h3>Alma</h3>
+        <p>Paiement fractionné sans intérêts, simple et rapide en quelques clics.</p>
+        <ul>
+          <li><i class="fas fa-check"></i> 2x, 3x ou 4x sans frais</li>
+          <li><i class="fas fa-check"></i> Réponse immédiate</li>
+          <li><i class="fas fa-check"></i> 100% en ligne</li>
+        </ul>
+      </div>
+      <div class="payment-card">
+        <div class="payment-icon cpf-pay-icon"><i class="fas fa-wallet"></i></div>
+        <h3>CPF</h3>
+        <p>Utilisez votre Compte Personnel de Formation pour financer votre formation.</p>
+        <ul>
+          <li><i class="fas fa-check"></i> 0€ de votre poche</li>
+          <li><i class="fas fa-check"></i> Dossier géré par nos soins</li>
+          <li><i class="fas fa-check"></i> Formations éligibles RS/RNCP</li>
+        </ul>
+      </div>
+    </div>
+    <div class="payment-guarantee">
+      <i class="fas fa-shield-alt"></i>
+      <span>Paiements 100% sécurisés SSL • Remboursement garanti 14 jours • Données protégées RGPD</span>
+    </div>
+  </div>
+</section>
+
+<!-- ===== CTA FINAL ===== -->
+<section class="cta-final">
+  <div class="container">
+    <div class="cta-inner">
+      <h2>Prêt à transformer votre carrière ?</h2>
+      <p>Rejoignez plus de 1 200 professionnels qui ont déjà choisi FormaPlus</p>
+      <div class="cta-actions">
+        <a href="auth.html#register" class="btn-hero-primary">
+          <i class="fas fa-rocket"></i> Commencer maintenant
+        </a>
+        <a href="#formations" class="btn-hero-secondary white">
+          <i class="fas fa-book-open"></i> Découvrir les formations
+        </a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== FOOTER ===== -->
+<footer class="footer">
+  <div class="container">
+    <div class="footer-grid">
+      <div class="footer-brand">
+        <div class="nav-logo"><i class="fas fa-graduation-cap"></i> FormaPlus</div>
+        <p>La plateforme de référence pour les formations professionnelles certifiantes en ligne.</p>
+        <div class="footer-social">
+          <a href="#"><i class="fab fa-linkedin"></i></a>
+          <a href="#"><i class="fab fa-twitter"></i></a>
+          <a href="#"><i class="fab fa-facebook"></i></a>
+          <a href="#"><i class="fab fa-instagram"></i></a>
+        </div>
+      </div>
+      <div class="footer-col">
+        <h4>Formations</h4>
+        <ul>
+          <li><a href="#">Marketing Digital</a></li>
+          <li><a href="#">Gestion de Projet</a></li>
+          <li><a href="#">Développement Web</a></li>
+          <li><a href="#">Leadership</a></li>
+          <li><a href="#">Comptabilité</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h4>Entreprise</h4>
+        <ul>
+          <li><a href="#">À propos</a></li>
+          <li><a href="#">Blog</a></li>
+          <li><a href="#">Formateurs</a></li>
+          <li><a href="#">Partenaires</a></li>
+          <li><a href="#">Presse</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h4>Support</h4>
+        <ul>
+          <li><a href="#">Centre d'aide</a></li>
+          <li><a href="#">Contact</a></li>
+          <li><a href="#">CGV</a></li>
+          <li><a href="#">Politique de remboursement</a></li>
+          <li><a href="#">RGPD</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <p>© 2024 FormaPlus. Tous droits réservés. Organisme de formation certifié Qualiopi.</p>
+      <div class="footer-badges">
+        <span><i class="fas fa-certificate"></i> Qualiopi</span>
+        <span><i class="fas fa-shield-alt"></i> SSL Sécurisé</span>
+        <span><i class="fas fa-lock"></i> RGPD</span>
+      </div>
+    </div>
+  </div>
+</footer>
+
+<script>
+// ===== NAVBAR SCROLL =====
+const navbar = document.getElementById('navbar');
+window.addEventListener('scroll', () => {
+  navbar?.classList.toggle('scrolled', window.scrollY > 20);
+});
+
+// ===== HAMBURGER =====
+const hamburger = document.getElementById('hamburger');
+const navLinks = document.getElementById('navLinks');
+hamburger?.addEventListener('click', () => navLinks?.classList.toggle('open'));
+
+// ===== COUNTER ANIMATION =====
+function animateCounters() {
+  document.querySelectorAll('.stat-num').forEach(el => {
+    const target = parseInt(el.dataset.target);
+    let count = 0;
+    const step = Math.ceil(target / 60);
+    const timer = setInterval(() => {
+      count = Math.min(count + step, target);
+      el.textContent = count.toLocaleString('fr-FR');
+      if (count >= target) clearInterval(timer);
+    }, 30);
+  });
+}
+const heroObserver = new IntersectionObserver(entries => {
+  if (entries[0].isIntersecting) { animateCounters(); heroObserver.disconnect(); }
+}, { threshold: 0.3 });
+const heroStats = document.querySelector('.hero-stats');
+if (heroStats) heroObserver.observe(heroStats);
+
+// ===== CHARGER LES FORMATIONS =====
+async function loadCourses() {
+  const grid = document.getElementById('coursesGrid');
+  if (!grid) return;
+  try {
+    const res = await fetch('tables/courses?limit=6');
+    const data = await res.json();
+    const courses = data.data || [];
+    if (courses.length) {
+      grid.innerHTML = courses.map(c => renderCourseCard(c)).join('');
+      setupFilters(courses);
+    } else {
+      const demo = getDemoCourses();
+      grid.innerHTML = demo.map(c => renderCourseCard(c)).join('');
+      setupFilters(demo);
+    }
+  } catch (e) {
+    const demo = getDemoCourses();
+    grid.innerHTML = demo.map(c => renderCourseCard(c)).join('');
+    setupFilters(demo);
+  }
+}
+
+function renderCourseCard(c) {
+  return `
+  <div class="course-card" data-cat="${c.category}" onclick="window.location='course.html?id=${c.id}'">
+    <div class="course-img">
+      <img src="${c.thumbnail || 'https://images.unsplash.com/photo-1516321318423-f06f85e504b3?w=600'}" alt="${c.title}" loading="lazy"/>
+      ${c.cpf_eligible ? '<span class="course-badge cpf"><i class="fas fa-wallet"></i> CPF</span>' : '<span class="course-badge">Disponible</span>'}
+      <span class="course-level">${c.level || 'Débutant'}</span>
+    </div>
+    <div class="course-body">
+      <div class="course-category">${c.category || 'Formation'}</div>
+      <h3 class="course-title">${c.title}</h3>
+      <p class="course-desc">${c.short_description || ''}</p>
+      <div class="course-meta">
+        <span class="course-meta-item"><i class="fas fa-clock"></i> ${c.duration_hours}h</span>
+        <span class="course-meta-item"><i class="fas fa-users"></i> ${(c.students_count||0).toLocaleString('fr-FR')}</span>
+        <span class="course-meta-item"><i class="fas fa-layer-group"></i> ${c.level}</span>
+      </div>
+      <div class="course-footer">
+        <div>
+          <span class="course-price">${(c.price||0).toLocaleString('fr-FR')} €</span>
+          <span class="course-price-installment">ou ${c.price_installments}€ x ${c.installments_count}</span>
+        </div>
+        <div class="course-rating">
+          <i class="fas fa-star" style="color:#f59e0b"></i>
+          <strong>${(c.rating||4.8).toFixed(1)}</strong>
+        </div>
+      </div>
+    </div>
+  </div>`;
+}
+
+function getDemoCourses() {
+  return [
+    {id:'course-001',title:'Marketing Digital & Réseaux Sociaux',short_description:'Maîtrisez le marketing digital, les réseaux sociaux et le SEO pour booster votre business en ligne.',price:990,price_installments:330,installments_count:3,cpf_eligible:true,duration_hours:35,level:'Débutant',category:'Marketing',thumbnail:'https://images.unsplash.com/photo-1611162617213-7d7a39e9b1d7?w=600',students_count:248,rating:4.8},
+    {id:'course-002',title:'Gestion de Projet Agile & Scrum',short_description:'Devenez expert en méthodes agiles, Scrum et Kanban pour piloter vos projets avec efficacité.',price:1290,price_installments:430,installments_count:3,cpf_eligible:true,duration_hours:42,level:'Intermédiaire',category:'Management',thumbnail:'https://images.unsplash.com/photo-1552664730-d307ca884978?w=600',students_count:189,rating:4.9},
+    {id:'course-003',title:'Développement Web Full Stack',short_description:'Apprenez HTML, CSS, JavaScript, React et Node.js pour devenir développeur web Full Stack.',price:1990,price_installments:498,installments_count:4,cpf_eligible:true,duration_hours:80,level:'Débutant',category:'Informatique',thumbnail:'https://images.unsplash.com/photo-1461749280684-dccba630e2f6?w=600',students_count:412,rating:4.7},
+    {id:'course-004',title:'Comptabilité & Gestion Financière',short_description:'Maîtrisez la comptabilité d\'entreprise et la gestion financière pour les non-comptables.',price:890,price_installments:298,installments_count:3,cpf_eligible:true,duration_hours:28,level:'Débutant',category:'Finance',thumbnail:'https://images.unsplash.com/photo-1554224155-6726b3ff858f?w=600',students_count:167,rating:4.6},
+    {id:'course-005',title:'Leadership & Management d\'Équipe',short_description:'Développez vos compétences en leadership, communication et gestion d\'équipe.',price:1490,price_installments:497,installments_count:3,cpf_eligible:true,duration_hours:48,level:'Avancé',category:'Management',thumbnail:'https://images.unsplash.com/photo-1522071820081-009f0129c71c?w=600',students_count:203,rating:4.9},
+  ];
+}
+
+function setupFilters(courses) {
+  document.querySelectorAll('.filter-btn').forEach(btn => {
+    btn.addEventListener('click', () => {
+      document.querySelectorAll('.filter-btn').forEach(b => b.classList.remove('active'));
+      btn.classList.add('active');
+      const cat = btn.dataset.cat;
+      document.querySelectorAll('.course-card').forEach(card => {
+        card.style.display = (cat === 'all' || card.dataset.cat === cat) ? '' : 'none';
+      });
+    });
+  });
+}
+
+// ===== AUTH CHECK =====
+const currentUser = JSON.parse(localStorage.getItem('fp_user') || 'null');
+if (currentUser) {
+  const loginBtn = document.getElementById('loginBtn');
+  if (loginBtn) { loginBtn.textContent = currentUser.first_name; loginBtn.href = 'dashboard.html'; }
+}
+
+loadCourses();
+setTimeout(animateCounters, 800);
+</script>
+<script src="https://www.genspark.ai/sandbox_inspect.js"></script></body>
+</html>

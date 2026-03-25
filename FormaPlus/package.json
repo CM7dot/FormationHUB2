@@ -1,0 +1,16 @@
+{
+  "name": "formaplus",
+  "version": "1.0.0",
+  "description": "Plateforme de formations en ligne FormaPlus",
+  "main": "index.html",
+  "scripts": {
+    "start": "npx live-server"
+  },
+  "keywords": [
+    "formation",
+    "elearning",
+    "cpf"
+  ],
+  "author": "FormaPlus",
+  "license": "MIT"
+}

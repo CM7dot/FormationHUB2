@@ -1,0 +1,281 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Connexion / Inscription – FormaPlus</title>
+  <link rel="stylesheet" href="css/main.css"/>
+  <link rel="stylesheet" href="css/auth.css"/>
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fortawesome/fontawesome-free@6.4.0/css/all.min.css"/>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet"/>
+</head>
+<body class="auth-body">
+
+<div class="auth-wrapper">
+  <!-- PANEL GAUCHE -->
+  <div class="auth-left">
+    <a href="index.html" class="auth-logo"><i class="fas fa-graduation-cap"></i> FormaPlus</a>
+    <div class="auth-left-content">
+      <h2>Transformez votre<br/>carrière avec<br/><span class="gradient-text">FormaPlus</span></h2>
+      <p>Rejoignez plus de 1 200 professionnels qui apprennent et évoluent chaque jour.</p>
+      <div class="auth-features">
+        <div class="auth-feature"><i class="fas fa-check-circle"></i><span>100% en ligne & flexible</span></div>
+        <div class="auth-feature"><i class="fas fa-check-circle"></i><span>Formations éligibles CPF</span></div>
+        <div class="auth-feature"><i class="fas fa-check-circle"></i><span>Certifications reconnues</span></div>
+        <div class="auth-feature"><i class="fas fa-check-circle"></i><span>14 jours de rétractation</span></div>
+        <div class="auth-feature"><i class="fas fa-check-circle"></i><span>Paiement en 3x ou 4x</span></div>
+      </div>
+      <div class="auth-testimonial">
+        <div class="auth-stars"><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i></div>
+        <p>"FormaPlus m'a permis d'obtenir ma certification Scrum Master financée à 100% par le CPF !"</p>
+        <div class="auth-test-author"><div class="test-av">TM</div><div><strong>Thomas M.</strong><span>Chef de Projet</span></div></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- PANEL DROIT -->
+  <div class="auth-right">
+    <div class="auth-card">
+      <!-- TABS -->
+      <div class="auth-tabs">
+        <button class="auth-tab active" data-tab="login" onclick="switchTab('login')">Se connecter</button>
+        <button class="auth-tab" data-tab="register" onclick="switchTab('register')">S'inscrire</button>
+      </div>
+
+      <!-- CONNEXION -->
+      <div id="loginForm" class="auth-form-section">
+        <div class="auth-form-header">
+          <h3>Bon retour !</h3>
+          <p>Connectez-vous à votre espace de formation</p>
+        </div>
+
+        <div class="demo-accounts">
+          <p><i class="fas fa-info-circle"></i> Comptes de démonstration :</p>
+          <div class="demo-btns">
+            <button onclick="fillDemo('demo@formaplus.fr','demo2024')" class="demo-btn"><i class="fas fa-user"></i> Étudiant</button>
+            <button onclick="fillDemo('formateur@formaplus.fr','trainer2024')" class="demo-btn"><i class="fas fa-chalkboard-teacher"></i> Formateur</button>
+            <button onclick="fillDemo('admin@formaplus.fr','admin2024')" class="demo-btn admin-demo"><i class="fas fa-shield-alt"></i> Admin</button>
+          </div>
+        </div>
+
+        <form id="loginFormEl" onsubmit="handleLogin(event)">
+          <div class="form-group">
+            <label><i class="fas fa-envelope"></i> Adresse email</label>
+            <input type="email" id="loginEmail" placeholder="votre@email.fr" required autocomplete="email"/>
+          </div>
+          <div class="form-group">
+            <label><i class="fas fa-lock"></i> Mot de passe</label>
+            <div class="input-password">
+              <input type="password" id="loginPassword" placeholder="••••••••" required autocomplete="current-password"/>
+              <button type="button" onclick="togglePassword('loginPassword',this)"><i class="fas fa-eye"></i></button>
+            </div>
+          </div>
+          <div class="form-row">
+            <label class="checkbox-label"><input type="checkbox" id="rememberMe"/> Se souvenir de moi</label>
+            <a href="#" class="forgot-link">Mot de passe oublié ?</a>
+          </div>
+          <div id="loginError" class="form-error" style="display:none"></div>
+          <button type="submit" class="btn-submit" id="loginSubmit">
+            <span><i class="fas fa-sign-in-alt"></i> Se connecter</span>
+            <div class="btn-loader" style="display:none"><i class="fas fa-spinner fa-spin"></i></div>
+          </button>
+        </form>
+        <div class="auth-divider"><span>ou continuer avec</span></div>
+        <div class="social-btns">
+          <button class="social-btn google"><i class="fab fa-google"></i> Google</button>
+          <button class="social-btn linkedin"><i class="fab fa-linkedin"></i> LinkedIn</button>
+        </div>
+      </div>
+
+      <!-- INSCRIPTION -->
+      <div id="registerForm" class="auth-form-section" style="display:none">
+        <div class="auth-form-header">
+          <h3>Créez votre compte</h3>
+          <p>Rejoignez FormaPlus gratuitement en quelques secondes</p>
+        </div>
+        <form id="registerFormEl" onsubmit="handleRegister(event)">
+          <div class="form-row-2">
+            <div class="form-group">
+              <label><i class="fas fa-user"></i> Prénom</label>
+              <input type="text" id="regFirstName" placeholder="Marie" required/>
+            </div>
+            <div class="form-group">
+              <label><i class="fas fa-user"></i> Nom</label>
+              <input type="text" id="regLastName" placeholder="Dupont" required/>
+            </div>
+          </div>
+          <div class="form-group">
+            <label><i class="fas fa-envelope"></i> Adresse email</label>
+            <input type="email" id="regEmail" placeholder="votre@email.fr" required/>
+          </div>
+          <div class="form-group">
+            <label><i class="fas fa-phone"></i> Téléphone</label>
+            <input type="tel" id="regPhone" placeholder="06 00 00 00 00"/>
+          </div>
+          <div class="form-group">
+            <label><i class="fas fa-lock"></i> Mot de passe</label>
+            <div class="input-password">
+              <input type="password" id="regPassword" placeholder="Min. 8 caractères" required minlength="8"/>
+              <button type="button" onclick="togglePassword('regPassword',this)"><i class="fas fa-eye"></i></button>
+            </div>
+            <div class="password-strength" id="passwordStrength"></div>
+          </div>
+          <div class="form-group">
+            <label><i class="fas fa-lock"></i> Confirmer le mot de passe</label>
+            <input type="password" id="regPasswordConfirm" placeholder="••••••••" required/>
+          </div>
+          <div class="form-group">
+            <label class="checkbox-label">
+              <input type="checkbox" id="regCpf"/>
+              <span>J'ai un numéro CPF (Compte Personnel de Formation)</span>
+            </label>
+          </div>
+          <div class="form-group cpf-field" id="cpfField" style="display:none">
+            <label><i class="fas fa-id-card"></i> Numéro de sécurité sociale (15 chiffres)</label>
+            <input type="text" id="regCpfNumber" placeholder="1 23 45 67 890 123 45" maxlength="17"/>
+          </div>
+          <div class="form-group">
+            <label class="checkbox-label">
+              <input type="checkbox" id="regTerms" required/>
+              <span>J'accepte les <a href="#" class="link">CGV</a> et la <a href="#" class="link">politique de confidentialité</a></span>
+            </label>
+          </div>
+          <div class="form-group">
+            <label class="checkbox-label">
+              <input type="checkbox" id="regRetraction"/>
+              <span>J'ai été informé(e) de mon droit de rétractation de 14 jours</span>
+            </label>
+          </div>
+          <div id="registerError" class="form-error" style="display:none"></div>
+          <div id="registerSuccess" class="form-success" style="display:none"></div>
+          <button type="submit" class="btn-submit" id="registerSubmit">
+            <span><i class="fas fa-user-plus"></i> Créer mon compte</span>
+            <div class="btn-loader" style="display:none"><i class="fas fa-spinner fa-spin"></i></div>
+          </button>
+        </form>
+      </div>
+
+    </div>
+
+    <!-- RETRACTATION INFO -->
+    <div class="retraction-info">
+      <i class="fas fa-shield-alt"></i>
+      <span><strong>14 jours de rétractation</strong> – Remboursement complet garanti sans justification</span>
+    </div>
+  </div>
+</div>
+
+<script>
+// ===== SWITCH TABS =====
+function switchTab(tab) {
+  document.querySelectorAll('.auth-tab').forEach(t => t.classList.toggle('active', t.dataset.tab === tab));
+  document.getElementById('loginForm').style.display = tab === 'login' ? '' : 'none';
+  document.getElementById('registerForm').style.display = tab === 'register' ? '' : 'none';
+  window.location.hash = tab === 'register' ? 'register' : '';
+}
+if (window.location.hash === '#register') switchTab('register');
+
+function fillDemo(email, pass) {
+  document.getElementById('loginEmail').value = email;
+  document.getElementById('loginPassword').value = pass;
+}
+function togglePassword(id, btn) {
+  const input = document.getElementById(id);
+  const isPass = input.type === 'password';
+  input.type = isPass ? 'text' : 'password';
+  btn.innerHTML = isPass ? '<i class="fas fa-eye-slash"></i>' : '<i class="fas fa-eye"></i>';
+}
+document.getElementById('regPassword')?.addEventListener('input', function() {
+  const val = this.value;
+  const bar = document.getElementById('passwordStrength');
+  if (!bar) return;
+  if (val.length < 4) { bar.className = 'password-strength'; return; }
+  const strong = val.length >= 10 && /[A-Z]/.test(val) && /[0-9]/.test(val) && /[^a-zA-Z0-9]/.test(val);
+  const medium = val.length >= 8 && /[0-9]/.test(val);
+  bar.className = 'password-strength ' + (strong ? 'strong' : medium ? 'medium' : 'weak');
+});
+document.getElementById('regCpf')?.addEventListener('change', function() {
+  document.getElementById('cpfField').style.display = this.checked ? '' : 'none';
+});
+
+async function handleLogin(e) {
+  e.preventDefault();
+  const email = document.getElementById('loginEmail').value.trim();
+  const password = document.getElementById('loginPassword').value;
+  const errorEl = document.getElementById('loginError');
+  const submitBtn = document.getElementById('loginSubmit');
+  errorEl.style.display = 'none';
+  submitBtn.disabled = true;
+  submitBtn.querySelector('span').style.display = 'none';
+  submitBtn.querySelector('.btn-loader').style.display = 'flex';
+  try {
+    const res = await fetch(`tables/users?limit=100`);
+    const data = await res.json();
+    const users = data.data || [];
+    const user = users.find(u => u.email === email);
+    if (!user) throw new Error('Aucun compte trouvé avec cet email.');
+    if (user.password_hash !== password) throw new Error('Mot de passe incorrect.');
+    if (!user.is_active) throw new Error('Votre compte a été désactivé. Contactez le support.');
+    await fetch(`tables/users/${user.id}`, { method: 'PATCH', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ last_login: new Date().toISOString() }) });
+    const sessionUser = { id: user.id, email: user.email, first_name: user.first_name, last_name: user.last_name, role: user.role, phone: user.phone, cpf_number: user.cpf_number, cpf_balance: user.cpf_balance || 0, avatar: user.avatar };
+    localStorage.setItem('fp_user', JSON.stringify(sessionUser));
+    if (user.role === 'admin') window.location.href = 'admin.html';
+    else window.location.href = 'dashboard.html';
+  } catch (err) {
+    errorEl.innerHTML = `<i class="fas fa-exclamation-circle"></i> ${err.message}`;
+    errorEl.style.display = 'flex';
+    submitBtn.disabled = false;
+    submitBtn.querySelector('span').style.display = 'flex';
+    submitBtn.querySelector('.btn-loader').style.display = 'none';
+  }
+}
+
+async function handleRegister(e) {
+  e.preventDefault();
+  const firstName = document.getElementById('regFirstName').value.trim();
+  const lastName = document.getElementById('regLastName').value.trim();
+  const email = document.getElementById('regEmail').value.trim();
+  const phone = document.getElementById('regPhone').value.trim();
+  const password = document.getElementById('regPassword').value;
+  const passwordConfirm = document.getElementById('regPasswordConfirm').value;
+  const cpfChecked = document.getElementById('regCpf').checked;
+  const cpfNumber = document.getElementById('regCpfNumber')?.value || '';
+  const terms = document.getElementById('regTerms').checked;
+  const errorEl = document.getElementById('registerError');
+  const successEl = document.getElementById('registerSuccess');
+  const submitBtn = document.getElementById('registerSubmit');
+  errorEl.style.display = 'none'; successEl.style.display = 'none';
+  if (password !== passwordConfirm) { errorEl.innerHTML = '<i class="fas fa-exclamation-circle"></i> Les mots de passe ne correspondent pas.'; return errorEl.style.display = 'flex'; }
+  if (password.length < 8) { errorEl.innerHTML = '<i class="fas fa-exclamation-circle"></i> Le mot de passe doit contenir au moins 8 caractères.'; return errorEl.style.display = 'flex'; }
+  if (!terms) { errorEl.innerHTML = '<i class="fas fa-exclamation-circle"></i> Veuillez accepter les CGV.'; return errorEl.style.display = 'flex'; }
+  submitBtn.disabled = true;
+  submitBtn.querySelector('span').style.display = 'none';
+  submitBtn.querySelector('.btn-loader').style.display = 'flex';
+  try {
+    const checkRes = await fetch(`tables/users?limit=100`);
+    const checkData = await checkRes.json();
+    const existing = (checkData.data || []).find(u => u.email === email);
+    if (existing) throw new Error('Un compte existe déjà avec cet email.');
+    const newUser = { email, password_hash: password, first_name: firstName, last_name: lastName, phone, role: 'user', cpf_number: cpfChecked ? cpfNumber : '', cpf_balance: 0, is_active: true, email_verified: false, address: '' };
+    const createRes = await fetch('tables/users', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(newUser) });
+    if (!createRes.ok) throw new Error('Erreur lors de la création du compte.');
+    const createdUser = await createRes.json();
+    await fetch('tables/notifications', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ user_id: createdUser.id, title: 'Bienvenue sur FormaPlus !', message: `Bonjour ${firstName}, votre compte a été créé avec succès. Découvrez nos formations !`, type: 'success', is_read: false, link: '/dashboard' }) });
+    localStorage.setItem('fp_user', JSON.stringify({ id: createdUser.id, email, first_name: firstName, last_name: lastName, role: 'user', phone, cpf_number: cpfChecked ? cpfNumber : '', cpf_balance: 0 }));
+    successEl.innerHTML = '<i class="fas fa-check-circle"></i> Compte créé avec succès ! Redirection...';
+    successEl.style.display = 'flex';
+    setTimeout(() => window.location.href = 'dashboard.html', 1500);
+  } catch (err) {
+    errorEl.innerHTML = `<i class="fas fa-exclamation-circle"></i> ${err.message}`;
+    errorEl.style.display = 'flex';
+    submitBtn.disabled = false;
+    submitBtn.querySelector('span').style.display = 'flex';
+    submitBtn.querySelector('.btn-loader').style.display = 'none';
+  }
+}
+
+const currentUser = JSON.parse(localStorage.getItem('fp_user') || 'null');
+if (currentUser) { window.location.href = currentUser.role === 'admin' ? 'admin.html' : 'dashboard.html'; }
+</script>
+<script src="https://www.genspark.ai/sandbox_inspect.js"></script></body>
+</html>
